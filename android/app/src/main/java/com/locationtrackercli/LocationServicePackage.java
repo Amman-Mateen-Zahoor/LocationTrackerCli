@@ -2,8 +2,8 @@ package com.locationtrackercli;
 
 import com.facebook.react.ReactPackage;
 import com.facebook.react.bridge.NativeModule;
-import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.uimanager.ViewManager;
+import android.app.Application;
 
 import java.util.Collections;
 import java.util.List;
@@ -13,7 +13,7 @@ public class LocationServicePackage implements ReactPackage {
     @Override
     public List<NativeModule> createNativeModules(ReactApplicationContext reactContext) {
         List<NativeModule> modules = new ArrayList<>();
-        modules.add(new LocationServiceModule(reactContext)); // Register your module here
+        modules.add(new LocationServiceModule(reactContext));
         return modules;
     }
 

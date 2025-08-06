@@ -16,7 +16,6 @@ import androidx.core.app.NotificationCompat;
 import com.google.android.gms.location.*;
 
 public class LocationService extends Service {
-
     private static final String CHANNEL_ID = "location_channel";
     private FusedLocationProviderClient fusedLocationClient;
     private LocationCallback locationCallback;
@@ -38,7 +37,6 @@ public class LocationService extends Service {
 
                     Log.d("LocationService", "Lat: " + latitude + ", Lon: " + longitude);
 
-                    // 🔁 Send event to JS
                     LocationServiceModule module = LocationServiceModule.getInstance();
                     if (module != null) {
                         module.sendLocationEvent(latitude, longitude);
@@ -52,16 +50,12 @@ public class LocationService extends Service {
 
     private void startLocationUpdates() {
         LocationRequest request = LocationRequest.create();
-        request.setInterval(10000); // every 10 seconds
+        request.setInterval(10000);
         request.setFastestInterval(5000);
         request.setPriority(Priority.PRIORITY_HIGH_ACCURACY);
 
         try {
-            fusedLocationClient.requestLocationUpdates(
-                    request,
-                    locationCallback,
-                    null
-            );
+            fusedLocationClient.requestLocationUpdates(request, locationCallback, null);
         } catch (SecurityException e) {
             Log.e("LocationService", "Location permission not granted.", e);
         }
@@ -75,9 +69,7 @@ public class LocationService extends Service {
                     NotificationManager.IMPORTANCE_DEFAULT
             );
             NotificationManager manager = getSystemService(NotificationManager.class);
-            if (manager != null) {
-                manager.createNotificationChannel(serviceChannel);
-            }
+            manager.createNotificationChannel(serviceChannel);
         }
     }
 
